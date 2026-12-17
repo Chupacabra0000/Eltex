@@ -8,6 +8,10 @@
 #include <linux/version.h>
 #include <linux/string.h>
 
+MODULE_DESCRIPTION("Kernel and User Space communication through procfs");
+MODULE_AUTHOR("Shoaib");
+MODULE_LICENSE("GPL");
+
 /* Module configuration */
 #define PROC_FILENAME "hello_info"
 #define PROC_FILE_MODE 0644
@@ -128,6 +132,3 @@ static void __exit proc_module_exit(void)
 module_init(proc_module_init);
 module_exit(proc_module_exit);
 
-MODULE_DESCRIPTION("Kernel and User Space communication through procfs");
-MODULE_AUTHOR("Your Name");
-MODULE_LICENSE("GPL");
