@@ -44,7 +44,7 @@ make
 
 В результате сборки создаётся файл `hello.ko`.
 
-### Скриншот 1. Версия ядра и процесс сборки
+### Версия ядра и процесс сборки
 
 ![alt text](images/image.png)
 
@@ -64,7 +64,7 @@ sudo insmod hello.ko
 lsmod | grep hello
 ```
 
-### Скриншот 2. Загрузка и проверка модуля
+### Загрузка и проверка модуля
 
 ![alt text](images/image-1.png)
 
@@ -107,7 +107,7 @@ sudo dmesg | tail -1
 HelloModule: Goodbye, Linux Kernel!
 ```
 
-### Скриншот 4. Выгрузка модуля и сообщение в журнале
+### Выгрузка модуля и сообщение в журнале
 
 ![alt text](images/image-2.png)
 
@@ -127,7 +127,7 @@ modinfo hello.ko
 - `author` — автор;
 - `license` — идентификатор лицензии.
 
-### Скриншот 5. Информация о модуле
+### Информация о модуле
 
 ![alt text](images/image-3.png)
 
