@@ -34,6 +34,7 @@ lab4/
 ```bash
 make
 ```
+![alt text](images/make.png)
 
 ## Запуск и проверка
 
@@ -42,6 +43,7 @@ make
 ```bash
 sudo insmod char_device.ko
 ```
+![alt text](images/load.png)
 
 Проверка загрузки и создания устройства:
 
@@ -55,6 +57,7 @@ ls -l /dev/simple_char
 ```bash
 sudo ./user_app
 ```
+![alt text](images/user_app.png)
 
 Передача собственного сообщения:
 
@@ -73,6 +76,7 @@ sudo dmesg | tail -20
 ```bash
 sudo rmmod char_device
 ```
+![alt text](images/unload.png)
 
 ## Очистка
 
