@@ -1,4 +1,3 @@
-
 #include <linux/module.h>
 #include <linux/kernel.h>
 #include <linux/init.h>
@@ -131,4 +130,3 @@ static void __exit proc_module_exit(void)
 
 module_init(proc_module_init);
 module_exit(proc_module_exit);
-
