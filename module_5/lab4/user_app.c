@@ -4,7 +4,6 @@
 #include <string.h>
 #include <fcntl.h>
 #include <unistd.h>
-#include <errno.h>
 
 #define DEVICE_PATH "/dev/simple_char"
 #define BUFFER_SIZE 256
@@ -19,17 +18,17 @@ int main(int argc, char *argv[])
     fd = open(DEVICE_PATH, O_RDWR);
 
     if (fd < 0) {
-        perror("Failed to open device");
+        perror("open");
         return EXIT_FAILURE;
     }
 
     printf("Connected to kernel module!\n\n");
 
-    /* Read initial kernel message */
+    /* Read initial message from kernel */
     bytes = read(fd, buffer, sizeof(buffer) - 1);
 
     if (bytes < 0) {
-        perror("Read failed");
+        perror("read");
         close(fd);
         return EXIT_FAILURE;
     }
@@ -38,16 +37,16 @@ int main(int argc, char *argv[])
 
     printf("Message from kernel: %s\n", buffer);
 
-    /* Get message from command-line argument */
+    /* Prepare userspace message */
     const char *message = (argc > 1)
         ? argv[1]
         : "Hello from userspace!";
 
-    /* Send message to kernel */
+    /* Write message to kernel */
     bytes = write(fd, message, strlen(message));
 
     if (bytes < 0) {
-        perror("Write failed");
+        perror("write");
         close(fd);
         return EXIT_FAILURE;
     }
@@ -55,17 +54,16 @@ int main(int argc, char *argv[])
     printf("Sent to kernel: %s\n", message);
     printf("Bytes written: %zd\n\n", bytes);
 
-    /* Read updated message */
-    if (lseek(fd, 0, SEEK_SET) < 0) {
-        perror("lseek failed");
-        close(fd);
-        return EXIT_FAILURE;
-    }
+    /*
+     * device_write() resets the file offset to zero.
+     * Therefore, lseek() is not required.
+     */
 
+    /* Read updated message from kernel */
     bytes = read(fd, buffer, sizeof(buffer) - 1);
 
     if (bytes < 0) {
-        perror("Read failed");
+        perror("read");
         close(fd);
         return EXIT_FAILURE;
     }
