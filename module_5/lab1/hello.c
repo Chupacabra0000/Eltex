@@ -1,4 +1,3 @@
-
 #include <linux/init.h>
 #include <linux/module.h>
 #include <linux/kernel.h>
@@ -26,3 +25,4 @@ static void __exit hello_exit(void)
 // Register initialization and cleanup functions
 module_init(hello_init);
 module_exit(hello_exit);
+
