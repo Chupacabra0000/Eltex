@@ -1,9 +1,0 @@
-sudo apt install build-essential linux-headers-$(uname -r)   # заголовки ядра
-make
-sudo insmod chardev.ko
-dmesg | tail                      # видно major и создание устройства
-cat /dev/chardev                  # Hello from kernel!
-echo "test" | sudo tee /dev/chardev
-cat /dev/chardev                  # test
-gcc test.c -o test && sudo ./test
-sudo rmmod chardev
