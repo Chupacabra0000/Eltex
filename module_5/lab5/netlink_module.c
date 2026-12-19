@@ -22,6 +22,7 @@ static struct sock *nl_sk;
  * Callback function.
  * Called when userspace sends a Netlink message.
  */
+
 static void netlink_receive(struct sk_buff *skb)
 {
     struct nlmsghdr *nlh;
@@ -40,7 +41,7 @@ static void netlink_receive(struct sk_buff *skb)
         return;
     }
 
-    /* Get the Netlink message header */
+    /* Get Netlink message header */
     nlh = nlmsg_hdr(skb);
 
     if (!nlmsg_ok(nlh, skb->len)) {
@@ -48,24 +49,29 @@ static void netlink_receive(struct sk_buff *skb)
         return;
     }
 
-    /* Get the actual sender port ID */
+    /* Get sender port ID */
     pid = NETLINK_CB(skb).portid;
 
-    payload_len = nlmsg_len(nlh) - NLMSG_HDRLEN;
+    /* Get payload length (header is already excluded) */
+    payload_len = nlmsg_len(nlh);
 
-    if (payload_len <= 0 || payload_len >= MAX_PAYLOAD) {
-        pr_err("netlink_module: invalid payload size\n");
+    if (payload_len <= 0 || payload_len > MAX_PAYLOAD) {
+        pr_err("netlink_module: invalid payload size: %d\n",
+               payload_len);
         return;
     }
 
     user_message = (char *)nlmsg_data(nlh);
 
-    /* Ensure that the payload is null-terminated */
-    if (user_message[payload_len - 1] == '\0')
+    /* Ensure null termination */
+    if (user_message[payload_len - 1] == '\0') {
         payload_len--;
+    }
 
-    if (payload_len >= MAX_PAYLOAD)
+    if (payload_len >= MAX_PAYLOAD) {
+        pr_err("netlink_module: message too large\n");
         return;
+    }
 
     user_message[payload_len] = '\0';
 
@@ -80,7 +86,7 @@ static void netlink_receive(struct sk_buff *skb)
         user_message
     );
 
-    /* Allocate a Netlink message buffer */
+    /* Allocate response buffer */
     skb_out = nlmsg_new(reply_len + 1, GFP_KERNEL);
 
     if (!skb_out) {
@@ -104,7 +110,7 @@ static void netlink_receive(struct sk_buff *skb)
         return;
     }
 
-    /* Copy response into the message */
+    /* Copy response */
     memcpy(nlmsg_data(nlh), reply, reply_len + 1);
 
     /* Send response to userspace */
@@ -117,6 +123,7 @@ static void netlink_receive(struct sk_buff *skb)
         pr_info("netlink_module: response sent to PID %u\n", pid);
     }
 }
+
 
 /* Netlink socket configuration */
 static struct netlink_kernel_cfg cfg = {
