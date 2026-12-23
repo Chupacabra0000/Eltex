@@ -1,0 +1,74 @@
+Trying 217.71.138.4...
+Connected to vt2.cs.nstu.ru.
+Escape character is '^]'.
+
+Welcome to Virtual PC Simulator, version 0.8.5
+Dedicated to Daling.
+Build time: Oct 12 2026 12:54:00
+Copyright (c) 2007-2015, Paul Meng (mirnshi@gmail.com)
+All rights reserved.
+
+VPCS is free software, distributed under the terms of the "BSD" licence.
+Source code and license can be found at vpcs.sf.net.
+For more information, please visit wiki.freecode.com.cn.
+
+Press '?' to get help.
+
+Executing the startup file
+
+
+PC2> ip 192.168.33.2/24 192.168.33.254
+Checking for duplicate address...
+PC2 : 192.168.33.2 255.255.255.0 gateway 192.168.33.254
+
+PC2> show ip
+
+NAME        : PC2[1]
+IP/MASK     : 192.168.33.2/24
+GATEWAY     : 192.168.33.254
+DNS         : 
+MAC         : 00:50:79:66:68:01
+LPORT       : 26768
+RHOST:PORT  : 127.0.0.1:26769
+MTU         : 1500
+
+PC2> save
+Saving startup configuration to startup.vpc
+.  done
+
+PC2> ping 192.168.33.4
+
+84 bytes from 192.168.33.4 icmp_seq=1 ttl=64 time=13.256 ms
+84 bytes from 192.168.33.4 icmp_seq=2 ttl=64 time=15.119 ms
+84 bytes from 192.168.33.4 icmp_seq=3 ttl=64 time=19.915 ms
+84 bytes from 192.168.33.4 icmp_seq=4 ttl=64 time=25.060 ms
+84 bytes from 192.168.33.4 icmp_seq=5 ttl=64 time=13.825 ms
+
+PC2> ping 192.168.33.6
+
+84 bytes from 192.168.33.6 icmp_seq=1 ttl=64 time=28.192 ms
+84 bytes from 192.168.33.6 icmp_seq=2 ttl=64 time=15.198 ms
+84 bytes from 192.168.33.6 icmp_seq=3 ttl=64 time=15.594 ms
+84 bytes from 192.168.33.6 icmp_seq=4 ttl=64 time=25.298 ms
+84 bytes from 192.168.33.6 icmp_seq=5 ttl=64 time=19.591 ms
+
+PC2> ping 192.168.33.6
+
+84 bytes from 192.168.33.6 icmp_seq=1 ttl=64 time=9.768 ms
+84 bytes from 192.168.33.6 icmp_seq=2 ttl=64 time=15.495 ms
+84 bytes from 192.168.33.6 icmp_seq=3 ttl=64 time=21.868 ms
+84 bytes from 192.168.33.6 icmp_seq=4 ttl=64 time=19.648 ms
+84 bytes from 192.168.33.6 icmp_seq=5 ttl=64 time=11.493 ms
+
+PC2> 
+PC2> clear arp
+
+PC2> ping 192.168.33.4
+
+84 bytes from 192.168.33.4 icmp_seq=1 ttl=64 time=11.103 ms
+84 bytes from 192.168.33.4 icmp_seq=2 ttl=64 time=6.864 ms
+84 bytes from 192.168.33.4 icmp_seq=3 ttl=64 time=16.195 ms
+84 bytes from 192.168.33.4 icmp_seq=4 ttl=64 time=16.452 ms
+84 bytes from 192.168.33.4 icmp_seq=5 ttl=64 time=12.663 ms
+
+PC2> ping 192.168.33.4

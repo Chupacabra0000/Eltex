@@ -1,0 +1,125 @@
+Trying 217.71.138.4...
+Connected to vt2.cs.nstu.ru.
+Escape character is '^]'.
+
+Welcome to Virtual PC Simulator, version 0.8.5
+Dedicated to Daling.
+Build time: Oct 12 2026 12:54:00
+Copyright (c) 2007-2015, Paul Meng (mirnshi@gmail.com)
+All rights reserved.
+
+VPCS is free software, distributed under the terms of the "BSD" licence.
+Source code and license can be found at vpcs.sf.net.
+For more information, please visit wiki.freecode.com.cn.
+
+Press '?' to get help.
+
+Executing the startup file
+
+
+PC1> show ip
+
+NAME        : PC1[1]
+IP/MASK     : 0.0.0.0/0
+GATEWAY     : 0.0.0.0
+DNS         : 
+MAC         : 00:50:79:66:68:00
+LPORT       : 26766
+RHOST:PORT  : 127.0.0.1:26767
+MTU         : 1500
+
+PC1> ip 192.168.20.1/24 192.168.20.254
+Checking for duplicate address...
+PC1 : 192.168.20.1 255.255.255.0 gateway 192.168.20.254
+
+PC1>                   
+PC1> show ip
+
+NAME        : PC1[1]
+IP/MASK     : 192.168.20.1/24
+GATEWAY     : 192.168.20.254
+DNS         : 
+MAC         : 00:50:79:66:68:00
+LPORT       : 26766
+RHOST:PORT  : 127.0.0.1:26767
+MTU         : 1500
+
+PC1> save
+Saving startup configuration to startup.vpc
+.  done
+
+PC1> 192.168.20.3
+Bad command: "192.168.20.3". Use ? for help.
+
+PC1> ping 192.168.20.3
+
+84 bytes from 192.168.20.3 icmp_seq=1 ttl=64 time=11.916 ms
+84 bytes from 192.168.20.3 icmp_seq=2 ttl=64 time=18.546 ms
+84 bytes from 192.168.20.3 icmp_seq=3 ttl=64 time=8.808 ms
+84 bytes from 192.168.20.3 icmp_seq=4 ttl=64 time=9.000 ms
+84 bytes from 192.168.20.3 icmp_seq=5 ttl=64 time=10.457 ms
+
+PC1> 192.168.20.5
+Bad command: "192.168.20.5". Use ? for help.
+
+PC1> ping 192.168.20.5
+
+84 bytes from 192.168.20.5 icmp_seq=1 ttl=64 time=17.586 ms
+84 bytes from 192.168.20.5 icmp_seq=2 ttl=64 time=20.105 ms
+84 bytes from 192.168.20.5 icmp_seq=3 ttl=64 time=23.997 ms
+84 bytes from 192.168.20.5 icmp_seq=4 ttl=64 time=7.596 ms
+84 bytes from 192.168.20.5 icmp_seq=5 ttl=64 time=15.690 ms
+
+PC1> ping 192.168.20.5
+
+84 bytes from 192.168.20.5 icmp_seq=1 ttl=64 time=13.222 ms
+84 bytes from 192.168.20.5 icmp_seq=2 ttl=64 time=21.200 ms
+84 bytes from 192.168.20.5 icmp_seq=3 ttl=64 time=5.233 ms
+84 bytes from 192.168.20.5 icmp_seq=4 ttl=64 time=11.933 ms
+84 bytes from 192.168.20.5 icmp_seq=5 ttl=64 time=25.641 ms
+
+PC1> 
+PC1> clear arp
+
+PC1> ping 192.168.20.3
+
+84 bytes from 192.168.20.3 icmp_seq=1 ttl=64 time=14.674 ms
+84 bytes from 192.168.20.3 icmp_seq=2 ttl=64 time=18.222 ms
+84 bytes from 192.168.20.3 icmp_seq=3 ttl=64 time=22.440 ms
+84 bytes from 192.168.20.3 icmp_seq=4 ttl=64 time=26.513 ms
+84 bytes from 192.168.20.3 icmp_seq=5 ttl=64 time=14.571 ms
+
+PC1> ping 192.168.33.2
+
+host (192.168.20.254) not reachable
+
+PC1> ip 192.168.33.1
+Checking for duplicate address...
+PC1 : 192.168.33.1 255.255.255.0
+
+PC1> ping 192.168.33.2
+
+host (192.168.33.2) not reachable
+
+PC1> ip 192.168.20.1  
+Checking for duplicate address...
+PC1 : 192.168.20.1 255.255.255.0
+
+PC1> ping 192.168.20.3
+
+84 bytes from 192.168.20.3 icmp_seq=1 ttl=64 time=12.220 ms
+84 bytes from 192.168.20.3 icmp_seq=2 ttl=64 time=20.040 ms
+84 bytes from 192.168.20.3 icmp_seq=3 ttl=64 time=18.403 ms
+84 bytes from 192.168.20.3 icmp_seq=4 ttl=64 time=9.490 ms
+84 bytes from 192.168.20.3 icmp_seq=5 ttl=64 time=22.916 ms
+
+
+PC1> ping 192.168.33.2                
+
+192.168.33.2 icmp_seq=1 timeout
+84 bytes from 192.168.33.2 icmp_seq=2 ttl=63 time=45.508 ms
+84 bytes from 192.168.33.2 icmp_seq=3 ttl=63 time=45.259 ms
+84 bytes from 192.168.33.2 icmp_seq=4 ttl=63 time=33.954 ms
+84 bytes from 192.168.33.2 icmp_seq=5 ttl=63 time=27.700 ms
+
+PC1> 

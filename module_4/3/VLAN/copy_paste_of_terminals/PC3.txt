@@ -1,0 +1,64 @@
+Trying 217.71.138.4...
+Connected to vt2.cs.nstu.ru.
+Escape character is '^]'.
+
+Welcome to Virtual PC Simulator, version 0.8.5
+Dedicated to Daling.
+Build time: Oct 12 2026 12:54:00
+Copyright (c) 2007-2015, Paul Meng (mirnshi@gmail.com)
+All rights reserved.
+
+VPCS is free software, distributed under the terms of the "BSD" licence.
+Source code and license can be found at vpcs.sf.net.
+For more information, please visit wiki.freecode.com.cn.
+
+Press '?' to get help.
+
+Executing the startup file
+
+
+PC3> ip 192.168.20.3/24 192.168.20.254
+Checking for duplicate address...
+PC3 : 192.168.20.3 255.255.255.0 gateway 192.168.20.254
+
+PC3> show ip
+
+NAME        : PC3[1]
+IP/MASK     : 192.168.20.3/24
+GATEWAY     : 192.168.20.254
+DNS         : 
+MAC         : 00:50:79:66:68:02
+LPORT       : 26770
+RHOST:PORT  : 127.0.0.1:26771
+MTU         : 1500
+
+PC3> save
+Saving startup configuration to startup.vpc
+.  done
+
+PC3>  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

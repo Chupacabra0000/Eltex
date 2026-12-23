@@ -1,0 +1,64 @@
+Trying 217.71.138.4...
+Connected to vt2.cs.nstu.ru.
+Escape character is '^]'.
+
+Welcome to Virtual PC Simulator, version 0.8.5
+Dedicated to Daling.
+Build time: Oct 12 2026 12:54:00
+Copyright (c) 2007-2015, Paul Meng (mirnshi@gmail.com)
+All rights reserved.
+
+VPCS is free software, distributed under the terms of the "BSD" licence.
+Source code and license can be found at vpcs.sf.net.
+For more information, please visit wiki.freecode.com.cn.
+
+Press '?' to get help.
+
+Executing the startup file
+
+
+PC5> ip 192.168.20.5/24 192.168.20.254
+Checking for duplicate address...
+PC5 : 192.168.20.5 255.255.255.0 gateway 192.168.20.254
+
+PC5> show ip
+
+NAME        : PC5[1]
+IP/MASK     : 192.168.20.5/24
+GATEWAY     : 192.168.20.254
+DNS         : 
+MAC         : 00:50:79:66:68:04
+LPORT       : 26774
+RHOST:PORT  : 127.0.0.1:26775
+MTU         : 1500
+
+PC5> 
+PC5> save
+Saving startup configuration to startup.vpc
+.  done
+
+PC5> 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
