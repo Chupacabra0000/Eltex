@@ -1,0 +1,26 @@
+enable
+configure terminal
+hostname R2
+interface FastEthernet0/0
+ ip address 192.168.3.2 255.255.255.252
+ no shutdown
+ exit
+ip route 192.168.1.0 255.255.255.0 192.168.3.1
+ip route 192.168.2.0 255.255.255.0 192.168.3.1
+ip dhcp excluded-address 192.168.1.1 192.168.1.10
+ip dhcp excluded-address 192.168.2.1 192.168.2.10
+ip dhcp pool LAN1
+ network 192.168.1.0 255.255.255.0
+ default-router 192.168.1.1
+ dns-server 8.8.8.8
+ lease 1
+ exit
+ip dhcp pool LAN2
+ network 192.168.2.0 255.255.255.0
+ default-router 192.168.2.1
+ dns-server 8.8.8.8
+ lease 1
+ exit
+service dhcp
+end
+write memory

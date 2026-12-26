@@ -1,0 +1,19 @@
+PC3> ip dhcp
+DDORA IP 192.168.2.11/24 GW 192.168.2.1
+
+PC3> save
+Saving startup configuration to startup.vpc
+.  done
+
+PC3> show ip
+
+NAME        : PC3[1]
+IP/MASK     : 192.168.2.11/24
+GATEWAY     : 192.168.2.1
+DNS         : 8.8.8.8  
+DHCP SERVER : 192.168.3.2
+DHCP LEASE  : 86390, 86400/43200/75600
+MAC         : 00:50:79:66:68:02
+LPORT       : 26980
+RHOST:PORT  : 127.0.0.1:26981
+MTU         : 1500

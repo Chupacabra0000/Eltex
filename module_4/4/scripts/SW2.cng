@@ -1,0 +1,7 @@
+enable
+configure terminal
+hostname Layer2Switch-2
+interface range GigabitEthernet0/1 - 2
+ spanning-tree portfast
+end
+write memory
