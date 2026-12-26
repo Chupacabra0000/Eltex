@@ -4,9 +4,4 @@ R1# show ip route
 R2# show ip route
 R2# show ip dhcp binding
 R2# show ip dhcp pool
-
-show ip dhcp pool
-
-show ip dhcp binding
-
-show ip dhcp server statistics
+R2# show ip dhcp server statistics
